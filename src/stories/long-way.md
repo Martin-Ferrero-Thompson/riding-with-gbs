@@ -17,9 +17,9 @@ I blame the bakery. And the lane behind it, which I’ve ridden past a hundred t
 
 I leant the bike against an ash tree and unpacked the Tenkara rod. First cast, straight into a branch. I could have done that in the garden.
 
-![Sunlight under the bridge](/images/stream.webp)
+<img src="../../images/stream.webp" alt="Sunlight under the bridge" />
 
-![Fly box and float in a canvas bag](/images/kit.webp)
+<img src="../../images/kit.webp" alt="Fly box and float in a canvas bag" />
 
 *A change of pace*
 

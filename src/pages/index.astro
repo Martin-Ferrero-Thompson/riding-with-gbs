@@ -1,4 +1,5 @@
 ---
+import { localUrl, crossSiteLink } from '../../shared/urls'
 import Layout from '../../shared/Layout.astro'
 import Cards from '../../shared/Cards.astro'
 import {campaign} from '../../shared/stories'
@@ -7,17 +8,17 @@ import {campaign} from '../../shared/stories'
 <section class="wrap hero">
 <div><small>Field notes　/　Navarra</small>
 <h1>The long way <span>to <em>the river</em></span></h1></div>
-<figure><img src="/images/river.webp" alt="A gravel bike on the riverbank and an angler by a stone bridge"/><img class="stamp" src="/images/stamp.webp" alt="Bikefishing Navarra"/><figcaption>Navarra, Spain</figcaption></figure>
+<figure><img src={localUrl('/images/river.webp')} alt="A gravel bike on the riverbank and an angler by a stone bridge"/><img class="stamp" src={localUrl('/images/stamp.webp')} alt="Bikefishing Navarra"/><figcaption>Navarra, Spain</figcaption></figure>
 <div><p class="intro">I’m Martin. I write about cycling with GBS, fishing small streams and everyday life in Pamplona.</p>
-<a class="btn" href="/journal/long-way/">Read the story →</a>　<a class="link" href="/about/">About me</a>
-<img class="sketch" src="/images/bridge.webp" alt=""/></div>
+<a class="btn" href={localUrl('/journal/long-way/')}>Read the story →</a>　<a class="link" href={localUrl('/about/')}>About me</a>
+<img class="sketch" src={localUrl('/images/bridge.webp')} alt=""/></div>
 </section>
-<section class="wrap section"><div class="bar"><h2>Latest from the <em>journal</em></h2><a class="link" href="/journal/">All stories ↗</a></div><Cards/></section>
+<section class="wrap section"><div class="bar"><h2>Latest from the <em>journal</em></h2><a class="link" href={localUrl('/journal/')}>All stories ↗</a></div><Cards/></section>
 <section id="bikefishing"><div class="wrap fish">
-<img src="/images/kit.webp" alt="Fly box and float in a canvas bag"/>
+<img src={localUrl('/images/kit.webp')} alt="Fly box and float in a canvas bag"/>
 <div><small>Bikefishing　/　Navarra</small><h2>Two rods,<br/><em>small waters</em></h2>
 <p><i>I ride out from Pamplona with a rod in my bag. These are my notes on two Japanese ways of fishing close to home.</i></p>
-{[['fly','tenkara','Tenkara','A fly on a mountain stream'],['float','tanago','Tanago','The little world of tiny fish']].map(([img,slug,title,desc])=><a class="method" href={'/journal/'+slug+'/'}><img src={'/images/'+img+'.webp'} alt=""/><div><h3>{title} ↗</h3><i>{desc}</i></div></a>)}</div></div></section>
-<div class="wrap duo">{[['roads','lanes','Routes from Pamplona','Quiet lanes, gravel tracks and café stops.'],['bike','shed','The Bike Shed','Bikes, bags and the kit I use.']].map(([img,slug,title,desc])=><a href={'/journal/'+slug+'/'}><img class="ink" src={'/images/'+img+'.webp'} alt=""/><div><h3>{title} ↗</h3><i>{desc}</i></div></a>)}</div>
-<a class="banner" href={campaign+'/'}><div class="wrap"><small>Riding4GBS　/　2027</small><h2><em>The Pyrenean Crossing</em></h2><span class="link">Follow Chapter One ↗</span></div></a>
+{[['fly','tenkara','Tenkara','A fly on a mountain stream'],['float','tanago','Tanago','The little world of tiny fish']].map(([img,slug,title,desc])=><a class="method" href={localUrl('/journal/'+slug+'/')}><img src={localUrl('/images/'+img+'.webp')} alt=""/><div><h3>{title} ↗</h3><i>{desc}</i></div></a>)}</div></div></section>
+<div class="wrap duo">{[['roads','lanes','Routes from Pamplona','Quiet lanes, gravel tracks and café stops.'],['bike','shed','The Bike Shed','Bikes, bags and the kit I use.']].map(([img,slug,title,desc])=><a href={localUrl('/journal/'+slug+'/')}><img class="ink" src={localUrl('/images/'+img+'.webp')} alt=""/><div><h3>{title} ↗</h3><i>{desc}</i></div></a>)}</div>
+<a class="banner" {...crossSiteLink(campaign+'/')}><div class="wrap"><small>Riding4GBS　/　2027</small><h2><em>The Pyrenean Crossing</em></h2><span class="link">Follow Chapter One ↗</span></div></a>
 </Layout>

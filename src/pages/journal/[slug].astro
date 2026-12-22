@@ -1,4 +1,5 @@
 ---
+import { localUrl } from '../../../shared/urls'
 import Layout from '../../../shared/Layout.astro'
 import {stories} from '../../../shared/stories'
 export function getStaticPaths(){return stories.map((s,i)=>({params:{slug:s.slug},props:{s,next:stories[(i+1)%stories.length]}}))}
@@ -14,17 +15,17 @@ const {Content}=s
 <div>By Martin　·　{new Date(s.date).toLocaleDateString('en-GB',{dateStyle:'long',timeZone:'UTC'})}
 <button id="save" data-slug={s.slug}>♡ Save</button><button class="share">Share ↗</button></div>
 </div>
-<figure><img class="cover" src={'/images/'+(s.distance?'panorama':s.image)+'.webp'} alt={s.title}/>
-{s.distance&&<img class="stamp" src="/images/stamp.webp" alt="Bikefishing Navarra"/>}
+<figure><img class="cover" src={localUrl('/images/'+(s.distance?'panorama':s.image)+'.webp')} alt={s.title}/>
+{s.distance&&<img class="stamp" src={localUrl('/images/stamp.webp')} alt="Bikefishing Navarra"/>}
 <figcaption>{s.distance?'Just outside Pamplona':'Navarra, Spain'}</figcaption></figure>
 <div class="copy">
-{s.distance&&<aside><small>Field notes</small><img class="ink" src="/images/bridge.webp" alt=""/><span>Pamplona, Navarra</span><span>{s.distance} km by bike</span><span>{s.methods}</span></aside>}
+{s.distance&&<aside><small>Field notes</small><img class="ink" src={localUrl('/images/bridge.webp')} alt=""/><span>Pamplona, Navarra</span><span>{s.distance} km by bike</span><span>{s.methods}</span></aside>}
 <Content/>
-<div class="signature">Martin<img class="ink" src="/images/bike.webp" alt=""/></div>
+<div class="signature">Martin<img class="ink" src={localUrl('/images/bike.webp')} alt=""/></div>
 </div>
-<div class="bar section"><a class="link" href="/journal/">← Back to the journal</a><button class="share">Share this story ↗</button></div>
+<div class="bar section"><a class="link" href={localUrl('/journal/')}>← Back to the journal</a><button class="share">Share this story ↗</button></div>
 {s.sample&&<small class="note">Preview · Fictional sample article and illustrations</small>}
-<a class="banner" style={'--photo:url(/images/'+next.image+'.webp)'} href={next.href}><div class="wrap"><small>Read next　/　{next.category}</small><h2><i>{next.title} ↗</i></h2></div></a>
+<a class="banner" style={'--photo:url('+localUrl('/images/'+next.image+'.webp')+')'} href={localUrl(next.href)}><div class="wrap"><small>Read next　/　{next.category}</small><h2><i>{next.title} ↗</i></h2></div></a>
 </article></Layout>
 <script>
 const save=document.querySelector<HTMLButtonElement>('#save')!

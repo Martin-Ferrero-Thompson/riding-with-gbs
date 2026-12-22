@@ -141,3 +141,5 @@ blockquote p{margin:0}
  .hero .btn{padding:.6em .8em}
 }
 [hidden]{display:none!important}
+
+[aria-disabled=true][data-destination]{cursor:default;user-select:none}

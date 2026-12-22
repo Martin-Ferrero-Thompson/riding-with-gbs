@@ -1,8 +1,9 @@
 ---
+import { localUrl, crossSiteLink } from '../../shared/urls'
 import Layout from '../../shared/Layout.astro'
 import {campaign} from '../../shared/stories'
 ---
-<Layout title="About Martin"><section class="wrap duo"><img src="/images/river.webp" alt="Bikefishing in Navarra"/><div><small>Pamplona · Navarra</small><h1>Hi, I’m <em>Martin.</em></h1>
+<Layout title="About Martin"><section class="wrap duo"><img src={localUrl('/images/river.webp')} alt="Bikefishing in Navarra"/><div><small>Pamplona · Navarra</small><h1>Hi, I’m <em>Martin.</em></h1>
 <p>In 2021 Guillain-Barré syndrome changed the way I move through the world. I had to learn to walk again. Getting back on my bike meant finding my own pace.</p>
 <p>Today I live in Pamplona with my wife Edurne. I write about local rides, fishing with Tenkara and Tanago rods, training and the days I take it slowly.</p>
-<p>In 2027 I plan to cross the Pyrenees twice for GBS awareness and fundraising.</p><a class="btn" href={campaign+'/'}>Discover Riding4GBS ↗</a></div></section></Layout>
+<p>In 2027 I plan to cross the Pyrenees twice for GBS awareness and fundraising.</p><a class="btn" {...crossSiteLink(campaign+'/')}>Discover Riding4GBS ↗</a></div></section></Layout>
