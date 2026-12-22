@@ -1,0 +1,28 @@
+---
+import Layout from '../../../shared/Layout.astro'
+import Cards from '../../../shared/Cards.astro'
+import {stories} from '../../../shared/stories'
+---
+<Layout title="Journal"><section class="wrap section">
+<h1>The <em>journal</em></h1>
+<div class="filters"><input type="search" placeholder="Search stories…" aria-label="Search stories"/>
+<select aria-label="Topic"><option value="">All topics</option>{[...new Set(stories.map(s=>s.category))].map(c=><option>{c}</option>)}</select>
+<label><input type="checkbox"/> Saved only</label></div>
+<p id="none" hidden>No matching stories. Try another topic or turn off Saved only.</p>
+<Cards all/></section></Layout>
+<script>
+const search=document.querySelector('input[type=search]') as HTMLInputElement
+const topic=document.querySelector('select')!,saved=document.querySelector('input[type=checkbox]') as HTMLInputElement
+function filter(){
+ let n=0
+ document.querySelectorAll<HTMLElement>('.card').forEach(el=>{
+ const key=el.dataset.key!
+ el.hidden=!key.startsWith(topic.value)||!key.toLowerCase().includes(search.value.toLowerCase().trim())||(saved.checked&&!localStorage.getItem('rwg:'+el.dataset.slug))
+ if(!el.hidden)n++
+ })
+ document.querySelector<HTMLElement>('#none')!.hidden=n>0
+}
+document.addEventListener('input',filter)
+window.addEventListener('pageshow',filter)
+if(location.search)search.focus()
+</script>

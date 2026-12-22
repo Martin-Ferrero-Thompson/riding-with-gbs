@@ -1,0 +1,28 @@
+---
+import './style.css'
+const {title,web=false}=Astro.props
+const nav=web?{'The Story':'#story',Chapters:'#chapters','About GBS':'#gbs',Journal:'#journal','Get involved':'#join'}:{Journal:'/journal/',Bikefishing:'/#bikefishing',Routes:'/journal/lanes/','Bike Shed':'/journal/shed/','About me':'/about/'}
+const name=web?'Riding4GBS':'RidingWithGBS'
+---
+<!doctype html><html lang="en"><head><meta charset="utf-8"/><meta name="viewport" content="width=device-width, initial-scale=1"/><meta name="robots" content="noindex,nofollow"/><title>{title} · {name}</title><link rel="icon" href="data:,"/></head>
+<body class:list={{web}} id="top">
+<header class="wrap bar">
+<a class="brand" href="/">Riding<i>{web?'4':'With'}</i>GBS</a>
+<nav id="menu">{Object.entries(nav).map(([label,url])=><a href={url}>{label}</a>)}</nav>
+{web?<a class="btn" href="#cause">Donate ↗</a>:<a href="/journal/?search" aria-label="Search stories"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="10" cy="10" r="7"/><path d="M15 15L22 22"/></svg></a>}
+<button id="toggle" aria-controls="menu" aria-expanded="false" aria-label="Menu">☰</button>
+</header>
+<main><slot/></main>
+<footer><div class="wrap bar"><a class="brand" href="/">Riding<i>{web?'4':'With'}</i>GBS</a><small>© 2027 {name} · Local preview</small><a href="#top">Back to top ↑</a></div></footer>
+<script>
+const menu=document.querySelector('nav')!, toggle=document.querySelector('#toggle')!
+function openMenu(open:boolean){
+ menu.classList.toggle('open',open)
+ toggle.setAttribute('aria-expanded',String(open))
+ toggle.textContent=open?'×':'☰'
+}
+toggle.addEventListener('click',()=>openMenu(!menu.classList.contains('open')))
+menu.addEventListener('click',()=>openMenu(false))
+document.addEventListener('keydown',e=>{if(e.key==='Escape')openMenu(false)})
+</script>
+</body></html>

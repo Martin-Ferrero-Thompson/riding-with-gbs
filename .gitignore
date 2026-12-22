@@ -1,0 +1,11 @@
+# Local worktrees for the original website and blog
+/reference/
+
+node_modules/
+dist/
+.astro/
+.cache/
+.tools/
+.env*
+*.log
+/preview/

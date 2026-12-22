@@ -1,0 +1,46 @@
+---
+import Layout from '../../../shared/Layout.astro'
+import {stories} from '../../../shared/stories'
+export function getStaticPaths(){return stories.map((s,i)=>({params:{slug:s.slug},props:{s,next:stories[(i+1)%stories.length]}}))}
+const {s,next}=Astro.props
+const {Content}=s
+---
+<Layout title={s.title}>
+<article class="wrap">
+<div class="headline">
+<small>{s.category}　/　Navarra</small>
+<h1>{s.slug==='long-way'?<>The long way <em>to the river</em></>:s.title}</h1>
+<p><i>{s.subtitle}</i></p>
+<div>By Martin　·　{new Date(s.date).toLocaleDateString('en-GB',{dateStyle:'long',timeZone:'UTC'})}
+<button id="save" data-slug={s.slug}>♡ Save</button><button class="share">Share ↗</button></div>
+</div>
+<figure><img class="cover" src={'/images/'+(s.distance?'panorama':s.image)+'.webp'} alt={s.title}/>
+{s.distance&&<img class="stamp" src="/images/stamp.webp" alt="Bikefishing Navarra"/>}
+<figcaption>{s.distance?'Just outside Pamplona':'Navarra, Spain'}</figcaption></figure>
+<div class="copy">
+{s.distance&&<aside><small>Field notes</small><img class="ink" src="/images/bridge.webp" alt=""/><span>Pamplona, Navarra</span><span>{s.distance} km by bike</span><span>{s.methods}</span></aside>}
+<Content/>
+<div class="signature">Martin<img class="ink" src="/images/bike.webp" alt=""/></div>
+</div>
+<div class="bar section"><a class="link" href="/journal/">← Back to the journal</a><button class="share">Share this story ↗</button></div>
+{s.sample&&<small class="note">Preview · Fictional sample article and illustrations</small>}
+<a class="banner" style={'--photo:url(/images/'+next.image+'.webp)'} href={next.href}><div class="wrap"><small>Read next　/　{next.category}</small><h2><i>{next.title} ↗</i></h2></div></a>
+</article></Layout>
+<script>
+const save=document.querySelector<HTMLButtonElement>('#save')!
+const key='rwg:'+save.dataset.slug
+function sync(){
+ const on=!!localStorage.getItem(key)
+ save.textContent=on?'♥ Saved':'♡ Save'
+ save.setAttribute('aria-pressed',String(on))
+}
+save.onclick=()=>{localStorage.getItem(key)?localStorage.removeItem(key):localStorage.setItem(key,'1');sync()}
+document.querySelectorAll<HTMLButtonElement>('.share').forEach(button=>button.onclick=async()=>{
+ try{
+ if(navigator.share){await navigator.share({title:document.title,url:location.href});return}
+ await navigator.clipboard.writeText(location.href)
+ button.textContent='Link copied'
+ }catch(e){if((e as Error).name!=='AbortError')window.prompt('Copy article address',location.href)}
+})
+sync()
+</script>

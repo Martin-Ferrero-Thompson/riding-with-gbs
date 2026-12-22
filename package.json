@@ -1,0 +1,20 @@
+{
+  "name": "riding-with-gbs",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "preview": "astro preview --port 4322",
+    "build": "astro build",
+    "dev": "astro dev --port 4322",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "astro": "7.5.2",
+    "esbuild": "0.28.2",
+    "sharp": "0.35.6"
+  },
+  "devDependencies": {
+    "vite": "8.4.4",
+    "vitest": "5.1.2"
+  }
+}

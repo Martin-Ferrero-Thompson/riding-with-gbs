@@ -1,0 +1,6 @@
+---
+import {stories,blog} from './stories'
+const {all=false,web=false}=Astro.props
+---
+<div class="cards">{(all?stories:stories.slice(1,4)).map(s=>
+<a class="card" data-slug={s.slug} data-key={s.category+' '+s.title+' '+s.subtitle+' '+(s.methods||'')} href={(web?blog:'')+s.href}><img src={'/images/'+s.image+'.webp'} alt="" loading="lazy"/><div><small>{s.category}</small><h3>{s.title}</h3></div></a>)}</div>

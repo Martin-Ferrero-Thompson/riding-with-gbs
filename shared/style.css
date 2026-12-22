@@ -1,0 +1,143 @@
+*{box-sizing:border-box}
+:root{--ink:#0b3b29;--paper:#fbf6ea;--accent:#b33a10;--line:1px solid #26483677}
+body{margin:0;color:var(--ink);background:var(--paper);font:clamp(18px,1.58vw,23px)/1.44 Georgia,'Times New Roman',serif}
+.wrap{width:min(93%,1360px);margin:auto}
+img{display:block;width:100%;object-fit:cover}
+a,button{color:inherit;text-decoration:none;cursor:pointer}
+a:hover,button:hover{color:var(--accent)}
+button,input,select{font:inherit;color:inherit;background:none;border:0;padding:8px}
+input[type=search],select{border:var(--line);max-width:100%}
+button:focus-visible,a:focus-visible{outline:3px solid #e67b38}
+.bar,nav,.filters{display:flex;align-items:center;justify-content:space-between;gap:clamp(15px,2.1vw,36px)}
+header{border-bottom:1px solid;position:relative;z-index:3;min-height:84px;font-size:clamp(17px,1.45vw,22px)}
+.brand{font-size:clamp(30px,3.55vw,52px);font-weight:bold;font-style:italic;letter-spacing:-.07em;margin-right:auto}
+.brand i,small,.copy>p:first-of-type:first-letter{color:var(--accent)}
+#toggle{display:none}
+small{display:block;text-transform:uppercase;letter-spacing:.13em;font:bold .68em/1.5 Arial,sans-serif}
+h1,h2,h3,p,figure,blockquote{margin:0}
+h1,h2,h3{letter-spacing:-.052em;line-height:1.04;text-wrap:balance}
+em{font-weight:400}
+h1{font-size:clamp(52px,7vw,100px);margin:.23em 0}
+h2{font-size:clamp(38px,4.7vw,76px)}
+h3{font-size:clamp(25px,3vw,46px)}
+p{margin:.85em 0}
+.btn{display:inline-block;background:var(--ink);color:var(--paper);padding:.62em 1.15em;border-radius:4px}
+.btn:hover{background:#a5340e;color:white}
+.link,.share{text-decoration:underline;text-underline-offset:.28em;text-decoration-thickness:1px}
+.hero,.fish,.duo{display:grid;grid-template-columns:40% 1fr;gap:0 3%;padding:3vw 0;align-items:center}
+.hero h1{font-size:clamp(64px,9.3vw,138px);line-height:.91;letter-spacing:-.067em;text-wrap:initial}
+.hero h1 em{display:block;white-space:nowrap}
+.hero figure{grid-column:2;grid-row:1/3;height:100%}
+.hero figure>img:first-child{height:calc(100% - 34px);position:absolute}
+.hero figcaption{position:absolute;bottom:0}
+figure{position:relative}
+figcaption,.signature{font:italic 1.1em 'Segoe Print',cursive}
+figcaption{height:34px}
+.stamp{position:absolute;width:27%;aspect-ratio:1;border-radius:50%;right:1%;bottom:-1%;transform:rotate(-8deg)}
+.intro{font-size:1.32em;line-height:1.23;font-style:italic;margin-top:.25em}
+.sketch,.ink{mix-blend-mode:multiply;filter:brightness(1.075)}
+.btn+.link{margin-left:1em}
+.sketch{margin-top:5%;width:95%}
+.section{border-top:1px solid;padding:2.4em 0}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:2em 1.5%;margin-top:1.6em}
+.card img{aspect-ratio:1.42}
+.card small{margin:.8em 0 .4em}
+.card:hover img{filter:brightness(.93)}
+#bikefishing,footer,blockquote{background:#073a2a;color:var(--paper);--accent:#ff8b57}
+.fish,.duo{grid-template-columns:1fr 1fr;gap:4%}
+.fish>img{height:100%;min-height:0}
+.fish h2{margin-top:.22em;font-size:clamp(52px,6.6vw,104px);line-height:.93}
+.fish small{color:inherit}
+.method{display:flex;align-items:center;border-top:1px solid #fff9;padding:.6em 0;gap:5%}
+.method img{width:24%;object-fit:contain;mix-blend-mode:lighten}
+.duo{gap:2em}
+.duo a+a{border-left:var(--line);padding-left:2em}
+.duo h3{margin:.45em 0 .2em}
+.banner{display:flex;align-items:center;background:linear-gradient(90deg,#081a13ce,transparent),var(--photo,url(/images/peaks.webp)) center 68%/cover;color:white;min-height:25vw;padding:3em 0}
+.banner h2{margin:.36em 0;max-width:18ch}
+.banner small,.banner:hover{color:#ff985b}
+footer .bar{padding:1.6em 0;flex-wrap:wrap}
+footer small{color:inherit;font-weight:400;letter-spacing:.04em}
+.filters{justify-content:start;flex-wrap:wrap}
+.headline{text-align:center;padding:2.3em 0;background:url('/images/leaf.webp') left center/12% auto no-repeat,url('/images/dragonfly.webp') right center/10% auto no-repeat;background-blend-mode:multiply;background-color:var(--paper)}
+.headline h1{font-size:clamp(48px,6vw,90px);max-width:78%;margin:.22em auto}
+.headline p{font-size:1.24em;margin:.4em 0}
+.cover{height:clamp(265px,44vw,620px)}
+article .stamp{width:18%}
+.copy{display:flow-root;margin:2em auto;line-height:1.55;font-size:1.1em}
+aside{float:right;width:30%;border-left:var(--line);padding-left:3%;margin-left:5%;font-size:.87em}
+aside span{display:block;padding:.45em 0;border-bottom:var(--line)}
+.copy>p,.copy>h2{max-width:65%;margin:1em auto 1em 0}
+.copy>p:first-of-type:first-letter{float:left;font-size:4em;line-height:.82;padding-right:.09em}
+.copy>h2{font-style:italic;margin:.7em auto .3em 0;font-size:2em}
+.copy>p:has(img){display:inline-block;vertical-align:top;clear:both;width:58%;margin:1em 0 0}
+.copy>p:has(img)+p:has(img){width:41%}
+.copy p img{height:min(32vw,460px)}
+.copy p:has(img)~p:not(:has(img)),.copy p:has(img)~h2{margin-inline:auto}
+.copy>p:has(img):first-of-type{clear:both}
+.copy>blockquote{clear:both;margin:1.6em 0;padding:.85em 5%;font-size:1.7em;font-style:italic;line-height:1.18}
+blockquote p{margin:0}
+.signature{display:flex;align-items:center;justify-content:space-around;font-size:1.6em}
+.signature img{width:30%}
+.note{padding-bottom:1em}
+@media(max-width:900px){
+ header{min-height:65px}
+ #toggle{display:block;font:26px Arial}
+ nav{display:none;position:absolute;top:100%;width:100%;background:var(--ink);color:white;padding:22px}
+ nav.open{display:flex;flex-direction:column}
+ nav a{padding:.35em}
+ .headline{background-image:none}
+ .headline h1{max-width:100%}
+}
+@media(max-width:720px){
+ .wrap{width:90%}
+ .hero,.fish,.duo,.cards{display:block;padding:28px 0}
+ .hero h1{font-size:13vw}
+ .hero h1 em{display:inline;white-space:normal}
+ .hero h1 span{display:block}
+ .hero figure{height:auto}
+ .hero figure>img:first-child,.hero figcaption{position:static;height:auto}
+ .hero figure>img:first-child{aspect-ratio:1}
+ .stamp{width:30%}
+ .intro{margin:1em 0}
+ .sketch{display:none}
+ .section{padding:1.6em 0}
+ .section .bar{flex-wrap:wrap}
+ .cards{margin:0;padding-bottom:0}
+ .card:not([hidden]),.duo a{display:flex;align-items:center;gap:5%}
+ .card:not([hidden]){padding:.95em 0;border-top:var(--line)}
+ .card:first-child{border:0}
+ .card small{margin:0 0 .35em;font-size:.57em}
+ .card img,.duo a img{width:39%;aspect-ratio:1.14}
+ .duo a img{object-fit:contain}
+ .duo a+a{border:0;border-top:var(--line);padding:1em 0 0;margin-top:1em}
+ h3{font-size:clamp(22px,6.2vw,34px)}
+ .fish>img{height:55vw;margin-bottom:1em}
+ .banner{min-height:340px}
+ footer .bar{font-size:16px}
+ footer .brand{width:100%}
+ .headline{padding:1.4em 0}
+ .headline p{font-size:1em}
+ .headline>div{font-size:.82em}
+ article .stamp{width:26%}
+ .copy{display:flex;flex-direction:column;margin:.5em 0;font-size:1em}
+ aside{order:0;float:none;width:100%;border:0;border-block:var(--line);margin:1em 0;padding:.6em 0}
+ aside img{float:left;width:42%;margin-right:5%}
+ aside span{padding:.2em 0}
+ .copy>p,.copy>h2{max-width:100%;margin:.55em 0}
+ .copy>p:has(img),.copy>p:has(img)+p:has(img){width:100%}
+ .copy p img{height:57vw}
+ .copy>blockquote{font-size:1.45em;margin:.8em 0}
+ .signature img{width:48%}
+ .filters{gap:10px}
+ .bar.section{font-size:15px}
+}
+@media(max-width:390px){
+ header.bar{gap:9px}
+ header .brand{font-size:7.3vw}
+ #toggle{padding-inline:3px}
+ .bar.section,.filters{flex-wrap:wrap}
+ .btn+.link{margin-left:.35em}
+ .hero .btn{padding:.6em .8em}
+}
+[hidden]{display:none!important}
